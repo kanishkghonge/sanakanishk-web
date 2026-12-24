@@ -83,6 +83,7 @@ label{font-size:max(15px,2.2vmin);cursor:pointer}label input{width:18px;height:1
 #meta{flex:1;min-width:0;padding:0 8px;overflow:hidden}#meta b,#meta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#meta span{color:#c9c5d2;font-size:14px}
 #time{font-variant-numeric:tabular-nums;font-size:14px;color:#ddd;white-space:nowrap}
 #vol{width:90px;accent-color:var(--c1)}
+#gwrap{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}#guide{width:100px;accent-color:var(--c1)}#gpc{min-width:2.8em;font-variant-numeric:tabular-nums}
 #bar{position:relative;height:22px;cursor:pointer;touch-action:none}
 #bar:before,#fill{content:"";position:absolute;left:0;top:8px;height:6px;background:rgba(255,255,255,.28)}#bar:before{right:0}
 #fill{background:var(--c1);width:0}
@@ -92,6 +93,6 @@ label{font-size:max(15px,2.2vmin);cursor:pointer}label input{width:18px;height:1
 #list button:hover{background:rgba(255,255,255,.12)}#list button.on{background:var(--c1);color:#000}
 #list img{width:44px;height:44px;flex:none}#list small{display:block;font-weight:400;opacity:.8}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:700;font-size:18px;background:rgba(0,0,0,.8);padding:12px 18px;z-index:7;max-width:80vw}#msg:empty{display:none}
-@media(max-width:1180px){#look,#fls{display:none}}
-@media(max-width:900px){#vol,#look{display:none}.row{flex-wrap:wrap}#meta{order:-1;flex:1 0 100%;padding:0}}
+@media(max-width:1440px){#look,#fls{display:none}}
+@media(max-width:1130px){#vol,#look{display:none}.row{flex-wrap:wrap}#meta{order:-1;flex:1 0 100%;padding:0}}
 @media(orientation:portrait){#kara{font-size:9vw;left:7vw;right:7vw}#art{width:70vw;height:70vw;margin:-35vw 0 0 -35vw;top:36%}.l-side #art{left:50%;top:34%}#lyric,.l-side #lyric{left:4vw;right:4vw;top:auto;bottom:20vh;text-align:center;font-size:11vw}.l-word #lyric,.l-wall #lyric,.crowd #lyric{font-size:14vw;top:50%;bottom:auto}#sing{font-size:11vw;letter-spacing:.2em}#card b{font-size:9vw}#card span{font-size:4.5vw}#wall div{width:33.34%;height:20%}#reel div{width:20%;padding-bottom:20%}}
