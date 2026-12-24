@@ -49,7 +49,7 @@ body.quiet{cursor:none}
 .kar #lyric,.kar #art,.kar #wall{display:none}
 #kara{position:absolute;left:6vw;right:6vw;top:0;text-align:center;font-family:var(--big);font-size:7.6vh;line-height:1.16;text-transform:uppercase;transition:transform .42s cubic-bezier(.25,.9,.3,1);will-change:transform}
 .kl{padding:1.7vh 0;opacity:.42;transform:scale(.72);transition:transform .35s cubic-bezier(.25,.9,.3,1),opacity .3s;cursor:pointer}
-.kl.at{opacity:1;transform:scale(1.12)}.kl.up{opacity:.8;transform:scale(.8)}.kl.was{opacity:.22}
+.kl.at{opacity:1;transform:scale(1.12)}.kl.up{opacity:.8;transform:scale(.8)}.kl.was{opacity:.22}.kl.last{opacity:.6;transform:scale(.8)}
 .kl span{position:relative;display:inline-block;margin:0 .1em;text-shadow:0 .4vh 1.6vh rgba(0,0,0,.75)}
 .kl i{position:absolute;left:0;top:0;width:0;height:100%;overflow:hidden;white-space:nowrap;font-style:normal;color:var(--hi);text-shadow:none}
 .kar #dots{display:block;position:absolute;left:0;right:0;top:24vh;text-align:center;font-size:5vh;letter-spacing:.4em;padding-left:.4em;color:var(--hi)}

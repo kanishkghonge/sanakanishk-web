@@ -148,16 +148,20 @@ function kBuild(){                                            // every line of t
   kSong=curSong;ka=-2;kl=[];var el=$('kara');el.textContent='';var L=S[curSong].l;
   L.forEach(function(l){var d=document.createElement('div'),ws=l[2].split(/\s+/),q=[];d.className='kl';ws.forEach(function(x,k){var s=document.createElement('span'),i=document.createElement('i');s.textContent=x;i.textContent=x;i.setAttribute('aria-hidden','true');s.appendChild(i);d.appendChild(s);if(k<ws.length-1)d.appendChild(document.createTextNode(' '));
     var n=l[3]?l[3][k]:[l[0]+(l[1]-l[0])*.8*k/ws.length,l[0]+(l[1]-l[0])*.8*(k+1)/ws.length];q.push({i:i,a:n[0],b:n[1],p:-1});});
-    d.onclick=function(e){e.stopPropagation();seek(Math.max(S[curSong].t+.001,l[0]-.15));};el.appendChild(d);kl.push({d:d,w:q,a:Math.min(l[0],q[0].a),b:Math.max(q[q.length-1].b,q[0].a+.2)});});
+    d.onclick=function(e){e.stopPropagation();seek(Math.max(S[curSong].t+.001,l[0]-.15));};el.appendChild(d);kl.push({d:d,w:q,s:q[0].a,a:0,b:0});});
+  var F=[],j,x,A0,pr=-1;kl.forEach(function(o){o.w.forEach(function(w){F.push(w);});});A0=F.map(function(w){return w.a;});      // singers read ahead: every word lights up when the word two before it is sung
+  for(j=0;j<F.length;j++){x=F[j];x.s=A0[j];x.d=x.b-x.a;x.a=Math.max(pr+.03,A0[j]-(j<2?.9:clamp(A0[j]-A0[j-2],.4,1.3)));pr=x.a;}
+  for(j=0;j<F.length;j++){x=F[j];x.b=Math.max(x.a+.05,Math.min(x.a+x.d,j+1<F.length?F[j+1].a:1e9));}
+  kl.forEach(function(o){o.a=o.w[0].a;o.b=o.w[o.w.length-1].b;});
   if(!kl.length)el.textContent='No words for this one, just dance';
 }
 function karaoke(t){
   if(kSong!==curSong)kBuild();var i,n=0,x;for(i=0;i<kl.length;i++)if(kl[i].a<=t+.12)n=i;
-  if(kl.length>n+1&&t>kl[n].b+.35&&kl[n+1].a-t<2.6)n++;                 // move up early so singers can read what is next
-  if(n!==ka&&kl.length){ka=n;for(i=0;i<kl.length;i++){x=kl[i];x.d.className='kl'+(i===n?' at':i===n+1?' up':i<n?' was':'');}kPos();}
+  if(kl.length>n+1&&t>kl[n].b+.9&&kl[n+1].a-t<2.6)n++;                 // move up early so singers can read what is next
+  if(n!==ka&&kl.length){ka=n;for(i=0;i<kl.length;i++){x=kl[i];x.d.className='kl'+(i===n?' at':i===n+1?' up':i===n-1?' was last':i<n?' was':'');}kPos();}
   for(i=Math.max(0,n-1);i<Math.min(kl.length,n+2);i++)for(var k=0;k<kl[i].w.length;k++){x=kl[i].w[k];var p=t<=x.a?0:t>=x.b?100:Math.round(100*(t-x.a)/(x.b-x.a));if(p!==x.p){x.p=p;x.i.style.width=p+'%';}}
   if(kReset){kReset=false;for(i=0;i<kl.length;i++)if(i<n-1||i>n+1)for(k=0;k<kl[i].w.length;k++){x=kl[i].w[k];p=i<n?100:0;x.p=p;x.i.style.width=p+'%';}}
-  var g=kl[n]?kl[n].a-t:0,o='';if(g>.15&&g<4&&(n===0||kl[n].a-kl[n-1].b>2.6))o='\u25CF\u25CF\u25CF'.slice(0,Math.ceil(Math.min(3,g*S[curSong].bpm/60/(S[curSong].bpm>105?2:1))));if($('dots').textContent!==o)$('dots').textContent=o;
+  var g=kl[n]?kl[n].s-t:0,o='';if(g>.15&&g<4&&(n===0||kl[n].s-kl[n-1].b>3.4))o='\u25CF\u25CF\u25CF'.slice(0,Math.ceil(Math.min(3,g*S[curSong].bpm/60/(S[curSong].bpm>105?2:1))));if($('dots').textContent!==o)$('dots').textContent=o;
 }
 var kReset=false;
 function kPos(){if(!kl[ka])return;var d=kl[ka].d;$('kara').style.transform='translateY('+(vh*.44-d.offsetTop-d.offsetHeight/2)+'px)';}
@@ -287,6 +291,6 @@ if(navigator.mediaSession)[['play',function(){if(!want)toggle();}],['pause',func
   $('count').textContent=N+' songs, '+Math.round(DUR/60)+' minutes'+(T>20?'. Picks up at '+S[songAt(T)].n:'');
   var f=store.get('fl');flashes(f===null?!reduced():f==='1');
   var l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Anton&display=swap';l.onload=function(){setTimeout(fit,300);};D.head.appendChild(l);})();
-window.PARTY={vocals:vocals,karaoke:karOn,sharp:function(x){scale=x;frame.rs=1;},seek:seek,skip:skip,begin:begin,look:function(a,b){sc=a;if(b!=null){lay=b;layout();}},state:function(){return{T:T,raw:raw(),part:cur+1,song:S[curSong]&&S[curSong].n,want:want,paused:A[cur].paused,scale:scale,progs:progs.length,errors:window.PARTY.errors||[],drift:A[1].currentTime+OFF[1]-A[0].currentTime,lay:B.className,sc:sc,vol:[A[0].volume,A[1].volume],muted:[A[0].muted,A[1].muted],line:$('lyric').textContent,vocals:mode0===0,switching:!!sw,voice:{lv:lv,vol:AA[2][cur].volume,paused:AA[2][cur].paused,other:AA[2][1-cur].paused,off:AA[2][cur].currentTime-A[cur].currentTime},off:AA[1-mode0][cur].currentTime-A[cur].currentTime,kar:kar,dots:$('dots').textContent};}};
+window.PARTY={vocals:vocals,karaoke:karOn,sharp:function(x){scale=x;frame.rs=1;},seek:seek,skip:skip,begin:begin,look:function(a,b){sc=a;if(b!=null){lay=b;layout();}},state:function(){return{T:T,raw:raw(),part:cur+1,song:S[curSong]&&S[curSong].n,want:want,paused:A[cur].paused,scale:scale,progs:progs.length,errors:window.PARTY.errors||[],drift:A[1].currentTime+OFF[1]-A[0].currentTime,lay:B.className,sc:sc,vol:[A[0].volume,A[1].volume],muted:[A[0].muted,A[1].muted],line:$('lyric').textContent,vocals:mode0===0,switching:!!sw,voice:{lv:lv,vol:AA[2][cur].volume,paused:AA[2][cur].paused,other:AA[2][1-cur].paused,off:AA[2][cur].currentTime-A[cur].currentTime},off:AA[1-mode0][cur].currentTime-A[cur].currentTime,kar:kar,lit:function(){var r=[];kl.forEach(function(o,i){o.w.forEach(function(w){r.push([i,w.i.textContent,w.s,w.p]);});});return r;},dots:$('dots').textContent};}};
 initGL();size();icon();requestAnimationFrame(frame);
 })();
