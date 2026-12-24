@@ -1,4 +1,5 @@
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html,body{height:100%;background:#000;color:#fff;overflow:hidden;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 :root{--c1:#ff2e88;--c2:#33d6ff;--c3:#ffd23f;--hi:#ffd23f;--big:"Anton",Impact,"Haettenschweiler","Arial Narrow Bold","Arial Black",sans-serif}
 body.quiet{cursor:none}
@@ -42,6 +43,18 @@ body.quiet{cursor:none}
 .crowd #lyric{left:4vw;right:4vw;top:50%;bottom:auto;text-align:center;font-size:15vh}
 .crowd #lyric span{opacity:.35;transform:none}
 .crowd #lyric span.on{opacity:1}
+/* karaoke */
+#kwrap,#dots{display:none}
+.kar #kwrap{display:block;position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 14%,#000 30%,#000 66%,transparent 90%);mask-image:linear-gradient(transparent 14%,#000 30%,#000 66%,transparent 90%)}
+.kar #lyric,.kar #art,.kar #wall{display:none}
+#kara{position:absolute;left:6vw;right:6vw;top:0;text-align:center;font-family:var(--big);font-size:7.6vh;line-height:1.16;text-transform:uppercase;transition:transform .42s cubic-bezier(.25,.9,.3,1);will-change:transform}
+.kl{padding:1.7vh 0;opacity:.42;transform:scale(.72);transition:transform .35s cubic-bezier(.25,.9,.3,1),opacity .3s;cursor:pointer}
+.kl.at{opacity:1;transform:scale(1.12)}.kl.up{opacity:.8;transform:scale(.8)}.kl.was{opacity:.22}
+.kl span{position:relative;display:inline-block;margin:0 .1em;text-shadow:0 .4vh 1.6vh rgba(0,0,0,.75)}
+.kl i{position:absolute;left:0;top:0;width:0;height:100%;overflow:hidden;white-space:nowrap;font-style:normal;color:var(--hi);text-shadow:none}
+.kar #dots{display:block;position:absolute;left:0;right:0;top:24vh;text-align:center;font-size:5vh;letter-spacing:.4em;padding-left:.4em;color:var(--hi)}
+.kar #sing{top:4vh;font-size:7vh}
+#kar[aria-pressed=true],#vox[aria-pressed=false]{background:var(--c1);color:#000}
 /* song name */
 #card{position:absolute;left:4vw;top:5vh;max-width:70vw;text-shadow:0 .3vh 1.5vh rgba(0,0,0,.8);transform:translateX(-110%);transition:transform .45s cubic-bezier(.5,0,.9,.4)}
 #card.in{transform:none;transition:transform .5s cubic-bezier(.1,1.1,.3,1)}
@@ -79,5 +92,6 @@ label{font-size:max(15px,2.2vmin);cursor:pointer}label input{width:18px;height:1
 #list button:hover{background:rgba(255,255,255,.12)}#list button.on{background:var(--c1);color:#000}
 #list img{width:44px;height:44px;flex:none}#list small{display:block;font-weight:400;opacity:.8}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:700;font-size:18px;background:rgba(0,0,0,.8);padding:12px 18px;z-index:7;max-width:80vw}#msg:empty{display:none}
+@media(max-width:1180px){#look,#fls{display:none}}
 @media(max-width:900px){#vol,#look{display:none}.row{flex-wrap:wrap}#meta{order:-1;flex:1 0 100%;padding:0}}
-@media(orientation:portrait){#art{width:70vw;height:70vw;margin:-35vw 0 0 -35vw;top:36%}.l-side #art{left:50%;top:34%}#lyric,.l-side #lyric{left:4vw;right:4vw;top:auto;bottom:20vh;text-align:center;font-size:11vw}.l-word #lyric,.l-wall #lyric,.crowd #lyric{font-size:14vw;top:50%;bottom:auto}#sing{font-size:11vw;letter-spacing:.2em}#card b{font-size:9vw}#card span{font-size:4.5vw}#wall div{width:33.34%;height:20%}#reel div{width:20%;padding-bottom:20%}}
+@media(orientation:portrait){#kara{font-size:9vw;left:7vw;right:7vw}#art{width:70vw;height:70vw;margin:-35vw 0 0 -35vw;top:36%}.l-side #art{left:50%;top:34%}#lyric,.l-side #lyric{left:4vw;right:4vw;top:auto;bottom:20vh;text-align:center;font-size:11vw}.l-word #lyric,.l-wall #lyric,.crowd #lyric{font-size:14vw;top:50%;bottom:auto}#sing{font-size:11vw;letter-spacing:.2em}#card b{font-size:9vw}#card span{font-size:4.5vw}#wall div{width:33.34%;height:20%}#reel div{width:20%;padding-bottom:20%}}
