@@ -71,8 +71,10 @@ h1{font-family:var(--big);font-weight:400;font-size:17vmin;line-height:.98;text-
 button{font:inherit;color:#fff;background:rgba(255,255,255,.13);border:0;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600;white-space:nowrap}
 button:hover{background:rgba(255,255,255,.26)}
 button:focus-visible,input:focus-visible,#bar:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
-#go{display:block;margin:0 auto 2.5vmin;background:#ff2e88;color:#000;font-size:max(20px,4vmin);padding:.6em 1.2em;font-weight:800}
-#go:hover{background:#ff62a6}
+#pick{display:flex;gap:14px;justify-content:center;align-items:stretch;margin-bottom:3vmin}
+#pick button{flex:1 1 0;background:#ff2e88;color:#000;font-size:max(18px,3.2vmin);padding:.7em 1em;white-space:normal}#pick b,#pick small{display:block}#pick b{font-weight:800;line-height:1.2}#pick small{font-size:max(14px,1.9vmin);font-weight:600;margin-top:.4em}
+#pick #go2{background:#33d6ff}#pick #go2:hover{background:#7be5ff}
+#pick #go:hover{background:#ff62a6}
 label{font-size:max(15px,2.2vmin);cursor:pointer}label input{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
 /* controls */
 #ui{position:fixed;left:0;right:0;bottom:0;padding:26px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.9) 45%);z-index:4;transition:opacity .25s,transform .25s}
@@ -91,8 +93,10 @@ label{font-size:max(15px,2.2vmin);cursor:pointer}label input{width:18px;height:1
 #list{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:rgba(8,7,12,.96);z-index:6;overflow:auto;padding:12px}
 #list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;padding:6px 8px;white-space:normal}
 #list button:hover{background:rgba(255,255,255,.12)}#list button.on{background:var(--c1);color:#000}
+#mixes{display:flex;gap:8px;position:sticky;top:-12px;z-index:1;margin:-12px -12px 6px;padding:12px;background:#08070c}#list #mixes button{flex:1;display:block;text-align:center;padding:10px;background:rgba(255,255,255,.13)}#list #mixes button:hover{background:rgba(255,255,255,.26)}#list #mixes button[aria-pressed=true]{background:var(--c1);color:#000}
 #list img{width:44px;height:44px;flex:none}#list small{display:block;font-weight:400;opacity:.8}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:700;font-size:18px;background:rgba(0,0,0,.8);padding:12px 18px;z-index:7;max-width:80vw}#msg:empty{display:none}
 @media(max-width:1440px){#look,#fls{display:none}}
 @media(max-width:1130px){#vol,#look{display:none}.row{flex-wrap:wrap}#meta{order:-1;flex:1 0 100%;padding:0}}
+@media(max-width:560px){#pick{flex-direction:column}#pick button{flex:none}}
 @media(orientation:portrait){#kara{font-size:9vw;left:7vw;right:7vw}#art{width:70vw;height:70vw;margin:-35vw 0 0 -35vw;top:36%}.l-side #art{left:50%;top:34%}#lyric,.l-side #lyric{left:4vw;right:4vw;top:auto;bottom:20vh;text-align:center;font-size:11vw}.l-word #lyric,.l-wall #lyric,.crowd #lyric{font-size:14vw;top:50%;bottom:auto}#sing{font-size:11vw;letter-spacing:.2em}#card b{font-size:9vw}#card span{font-size:4.5vw}#wall div{width:33.34%;height:20%}#reel div{width:20%;padding-bottom:20%}}
